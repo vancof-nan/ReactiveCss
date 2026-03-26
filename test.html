@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>With DSL</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+:root {
+    --nav-width: 100%;
+}
+.nav {
+    height: 10dvh;
+    width: var(--nav-width);
+    background-color: red;
+}
+.container {
+    width: 50%;
+    height: 200px;
+    background-color: green;
+}
+.element {
+    width: var(---nav--CW);
+    height: 100px;
+    background-color: orange;
+    overflow: visible;
+}
+    </style>
+</head>
+<body class="page" id="page">
+<div class="nav"></div>
+<div class="container">
+<div class="element">
+
+</div>
+</div>
+
+<script src="./engine.js"></script>
+</body>
+</html>
+
+<!-- This is made by using the responsive DSL 
+ In this example you can see when reading .nav's client width
+ it returns the actual width of the .nav element making .element to 
+ truely get .nav's width unlike the standard way shown in
+ "teststandard.html" -->

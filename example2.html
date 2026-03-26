@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jockey+One&display=swap" rel="stylesheet">
+    <style>
+    
+      
+        * {
+          
+            margin: 0 !important;
+            padding: 0 !important;
+            flex-shrink: 0 !important;
+            scrollbar-width: none !important;
+        }
+        a  {
+          text-decoration: none;
+        }
+        img {
+            user-select: none;
+            
+        }
+        body {
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+         width: 100dvw;
+         
+        }
+        .__layout {
+          display: none;
+          width: 100%;
+          overflow-y: scroll;
+          
+        }
+        @media (min-width: 480px) {
+          .layout-pc {
+            display: contents;
+
+          }
+          
+       
+        }
+        @media (max-width: 480px) {
+          .layout-phone {
+            display: contents;
+            
+          }
+          .page {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            
+          }
+       
+        }
+        .jockey-one-regular {
+  font-family: "Jockey One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+      .error-side {
+        height: calc(var(---pageV--CH , var(---page--CH)) / 1.1);
+        width: calc(var(---page--CW) / 1.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        border-radius: calc((var(---page--CH) + var(---page--CW)) / 250);
+      
+      }
+      .message-side {
+        position: relative;
+        height: calc(var(---page--CH));
+        width: calc(var(---page--CW) / 2.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: calc((var(---page--CH) + var(---page--CW)) / 150);
+        background-color: rgb(255, 255, 255);
+        overflow: hidden;
+        flex-direction: column;
+      }
+       .message-side::after {
+        content: "";
+        height: var(---message-side--CW);
+        width: var(---message-side--CW);
+        border-radius: 50%;
+        background-color: rgb(0, 110, 255);
+        position: absolute;
+        top: 100%;
+        transform: translateY(calc((var(---message-side--CW) / 3) * -1));
+        border: calc(var(---message-side--CW) / 50) solid rgb(0, 140, 255);
+       }
+      .error-side img {
+        width: 60%;
+       max-height: calc(var(---error-side--CH) / 1.2);
+      }
+      .error-side-err {
+        /* height: calc(var(---error-side--CH) -(var(---message-side--CH) / 1.2)); */
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        display: flex;
+        font-size: calc((var(---error-side--CH) + var(---error-side--CW)) / 40);
+        text-align: center;
+        overflow: hidden;
+        /* color: #ff6f5b; */
+        color: rgb(3, 56, 100);
+        flex-direction: column;
+
+      }
+      .error-side-err h1 {
+        color: #ff1a00;
+      }
+      
+      .error-side-err h2 {
+        max-width: var(---error-side--CW);
+        height: calc((var(---error-side--CH) + var(---error-side--CW)) / 30);
+        overflow-y: scroll;
+        font-size: calc((var(---error-side--CH) + var(---error-side--CW)) / 40);
+        color: #ff1a00;
+      }
+   
+      .page-bg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: -1;
+        /* background: url('https://img.freepik.com/free-vector/white-abstract-wallpaper_23-2148830026.jpg'); */
+        background-size: 100% auto;
+        
+      }
+       .page-bg::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        
+       }
+     
+       .message-side h1 {
+        width: 90%;
+        text-align: center;
+        font-size: calc((var(---page--CH) + var(---page--CH)) / 50);
+        max-height: calc((var(---page--CH) + var(---page--CH)) / 12);
+        overflow-y: scroll;
+        margin-bottom: calc((var(---page--CH) + var(---page--CH)) / 75) !important;
+        color: #2e2e2e;
+        z-index: +1;
+       }
+          .message-side h2 {
+            font-size: calc(var(---message-side____h1--font-size) * 0.8);
+            margin-bottom: calc((var(---page--CH) + var(---page--CH)) / 75) !important;
+            color: #2e2e2e;
+            z-index: +1;
+          }
+          .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            overflow-y: scroll;
+            align-content: start;
+            justify-content: center;
+            max-height: calc(var(---message-side--CH) / 5);
+            max-width: 90%;
+            z-index: +1;
+            
+          }
+          .buttons button , .buttons  a {
+            max-height: 90%;
+            max-width: var(---message-side--CW);
+            box-sizing: content-box;
+            padding: calc((var(---page--CH) + var(---page--CW)) / 200) !important;
+            background-color: rgb(3, 56, 100);
+            color: white;
+            border: none;
+            border-radius: calc((var(---page--CH) + var(---page--CW)) / 300);
+            font-size: calc(var(---message-side____h1--font-size) / 2);
+            font-weight: 600;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 1dvh !important;
+            cursor: pointer;
+            transition: transform 100ms, background-color 100ms;
+          }
+          .buttons button:hover, .buttons a:hover {
+            transform: scale(1.1);
+            background-color: rgb(16, 95, 160);
+          }
+
+/* phone style */
+.phone-error-screen { 
+  height: calc(var(---page--CH) / 2.2);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.phone-error-screen h1 {
+  font-size: calc((var(---phone-error-screen--CH) + var(---phone-error-screen--CW)) / 13);
+  color: #ff1a00;
+  
+}
+.phone-error-screen h2 {
+  font-size: calc((var(---phone-error-screen--CH) + var(---phone-error-screen--CW)) / 28);
+  color: #ff1a00;
+  width: calc(100% - 2ch);
+  text-align: center;
+  max-height: 2lh;
+  overflow-y: scroll;
+}
+.phone-error-screen img {
+  width: 70%;
+  max-height: calc(var(---phone-error-screen--CH) - (var(---phone-error-screen____h1--CH) + var(---phone-error-screen____h2--CH)));
+}
+.phone-message-side {
+  position: relative;
+  height: calc(var(---page--CH) - var(---phone-error-screen--CH));
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phone-message-side::after {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  content: "";
+  height: var(---phone-error-screen--CW);
+  width: var(---phone-error-screen--CW);
+  background-color: #006eff;
+  border-radius: 50%;
+  transform: translateY(calc(var(---phone-message-side--CH) / 5 * -1));
+  border: calc(var(---phone-error-screen--CH) / 34) solid #008cff;
+}
+.phone-message-side h1 {
+  font-size: calc((var(---phone-message-side--CH) + var(---phone-message-side--CW)) / 35);
+  text-align: center;
+  width: calc(100% - 2ch);
+  max-height: 3lh;
+  overflow-y: scroll;
+  color: #3d3d3d;
+}
+.phone-message-side h2 {
+  font-size: calc((var(---phone-message-side--CH) + var(---phone-message-side--CW)) / 35);
+  text-align: center;
+  width: calc(100% - 2ch);
+  max-height: 2lh;
+  overflow-y: scroll;
+  margin-top: calc((var(---phone-message-side--CH) + var(---phone-message-side--CW)) / 52.5) !important;
+  color: #3d3d3d;
+}
+.phone-buttons {
+  max-height: calc((var(---phone-message-side--CH) - (var(---phone-message-side____h1--CH) + var(---phone-message-side____h2--CH) + ((var(---phone-message-side--CW) * 0.20) + (var(---phone-error-screen--CH) / 17)))) - (var(---phone-message-side--CH) / 20));
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: center;
+  justify-content: center;
+  overflow-y: scroll;
+  margin-top: calc(var(---phone-message-side--CH) / 20) !important;
+  z-index: +1;
+}
+.phone-buttons button, .phone-buttons a {
+  max-height: 50%;
+  max-width: 90%;
+  padding: 2dvh !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  background-color: rgb(3, 56, 100);
+  outline: none;
+  border: none;
+  border-radius: calc((var(---phone-message-side--CH) + var(---phone-message-side--CW)) / 50);
+  font-size: calc(var(---phone-message-side____h1--font-size) * 0.6);
+  color: white;
+  margin: 1dvh !important;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  transition: 300ms;
+}
+.phone-buttons button:hover {
+  transform: scale(1.1);
+  background-color: rgb(16, 95, 160);
+}
+.phone-buttons a:hover {
+  transform: scale(1.1);
+  background-color: rgb(16, 95, 160);
+}
+    </style>
+</head>
+<body class="page" id="page">
+<section class="__layout layout-pc" data-layout="pc">
+    <section class="page-bg"></section>
+    <section class="error-side">
+      
+        <section class="error-side-err">
+            <h1 class=" jockey-one-regular">
+              <!-- <replace data="status code"> -->
+                404
+              </h1>
+            <h2 class="jockey-one-regular">
+              <!-- <replace data="heading"> -->
+                Page not found
+              </h2>
+        </section>
+<img src="https://i.postimg.cc/1t4nJX74/image.png" alt="" srcset="">
+    </section>
+    <section class="message-side">
+    <h1 class="jockey-one-regular">
+     <!-- <replace data="sub heading"> -->
+      Authentication failed to login
+    </h1>
+    <h2 class="jockey-one-regular">
+      <!-- <replace data="alt text (optional)"> -->
+        Login again
+    </h2>
+    <section class="buttons">
+      <!-- <replace data="<button>btn</button> or <a href="">Link</a>"> -->
+        <a href="">Login</a>
+
+    </section>
+</section>
+      </main>
+    </section>
+    <section class="__layout layout-phone" data-layout="phone">
+      <section class="phone-error-screen">
+        <h1 class="jockey-one-regular">
+          <!-- <replace data="status code"> -->
+            404
+          </h1>
+        <h2 class="jockey-one-regular">
+          <!-- <replace data="heading"> -->
+         Page not found
+        </h2>
+        <img src="https://i.postimg.cc/1t4nJX74/image.png" alt="" srcset="">
+      </section>
+      <section class="phone-message-side">
+        <h1 class="jockey-one-regular">
+          <!-- <replace data="subHeading"> -->
+Authentication failed to login
+        </h1>
+        <h2 class="jockey-one-regular">
+        <!-- <replace data="altText(optional)"> -->  
+          Login again
+        </h2>
+        <section class="phone-buttons">
+          <!-- <replace data="<button>Button</button> or <a href="">Link</a>"> -->  
+
+<a href="">Login</a>
+
+        </section>
+      </section>
+    </section>
+
+    <script src="./engine.js"></script>
+</body>
+</html>
+
+<!-- Well, this page is made using the responsive dsl that is
+ why it is very responsive, see its responsiveness by resizing the window
+ in dev tool, it is very responsive and there was nothing to be 
+ written specifcly to make it responsive at 
+ low screen width and height, this is the power of this
+ custom responsive dsl.
+ 
+ The media query here is just to switch from layout 1 to layout 2
+ depending on the width of the screen, media query doesn't handle
+ any responsivness of the element inside each layout
+ it is purely handled by javascript.
+ 
+ When you stop resizing or completely loads the page
+ it is as fast as native css-->

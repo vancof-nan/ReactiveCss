@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="./Css/testfetch.css"> -->
+    <!-- <link rel="stylesheet" href="https://testcsscdn.pages.dev/style.css">
+    <link rel="stylesheet" href="https://testcdn2.pages.dev/style.css"> -->
+    <!-- <link rel="stylesheet" href="./Css/UnifyChangeUsername.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+* {
+ margin: 0 !important;
+ padding: 0 !important;
+ scrollbar-width: none;
+ flex-shrink: 0 !important;
+ 
+}
+
+body {
+    position: relative;
+    width: 100dvw;
+    overflow: hidden;
+ background-color: white;   
+ 
+}
+@media (min-width: 480px) {
+    .deskstop-layout {
+        display: contents;
+    }
+    .phone-layout {
+        display: none;
+    }
+}
+@media (max-width: 480px) {
+    .deskstop-layout {
+        display: none;
+    }
+    .phone-layout {
+        display: contents;
+    }
+}
+
+.right {
+    position: absolute;
+    right: 0;
+height: 100%;
+width: fit-content;
+}
+.right img {
+    min-height: 100%;
+    max-width: 50dvw;
+}
+.card {
+    position: absolute;
+    top: 50%;
+    transform: translate(0 , -50%);
+    height: 90%;
+    width: calc((var(---page--width) - var(---right--width)) / 1.1);
+    /* width: var(---pageS--width , calc(var(---page--width) / 2)); */
+    right: calc(var(---right--width) + (((var(---page--width) - var(---right--width)) - ((var(---page--width) - var(---right--width)) / 1.1))) / 2);
+    background-color: rgb(255, 255, 255);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.username-icon {
+    --widthh: calc((var(---card--height) + var(---card--width)) / 20);
+    background-color: #00426d;
+    border-radius: 50%;
+    height:var(--widthh);
+    width: var(--widthh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--widthh) / 2);
+    color: white;
+    
+}
+.card-icon-text {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: calc(var(---username-icon___i--font-size) / 1.5);
+    color: rgb(34, 34, 34);
+}
+
+.new-username {
+    display: flex;
+    align-items: center;
+    height: calc((var(---card--height) - (var(---username-icon--height) + var(---card-icon-text--height))) / 10);
+    background-color: #00426d;
+    width: 70%;
+    padding:  calc((var(---card--height) + var(---card--width)) / 200) !important;
+    border-radius: calc((var(---card--height) + var(---card--width)) / 200);
+    justify-content: space-between;
+    margin-top: calc(var(---new-username--height) / 3) !important;
+        
+}
+.new-username i {
+    height: 100%;
+    width: var(---new-username--height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: var(---new-username--border-radius);
+    font-size: calc(var(---card-icon-text--font-size) / 1.3);
+    color: #3f3f3f;
+    
+}
+.new-username input {
+width: calc(var(---new-username--width) - (var(---new-username___i--width) + (var(---new-username--padding))));
+height: 100%;
+border-radius: var(---new-username--border-radius);
+border: none;
+outline: none;
+font-size: var(---new-username___i--font-size);
+text-indent: 1ch;
+color: #3f3f3f;
+
+
+}
+
+.error-message {
+    width: fit-content;
+    background-color: red;
+    padding: var(---new-username--padding) !important;
+    border-radius: var(---new-username--border-radius);
+    color: white;
+display: none;
+align-items: flex-start;
+margin-top: calc(var(---card--height) / 50) !important;
+}
+.error-message i {
+     font-size: var(---new-username___i--font-size);
+}
+.error-message p {
+    min-width: calc(var(---new-username--width) - (var(---error-message___i--width) + (var(---error-message--padding) * 2)));
+    text-indent: 1ch;
+    max-width: calc(var(---card--width) - (var(---error-message___i--width) + (var(---error-message--padding) * 2)));
+    max-height: calc((var(---card--height) - (var(---username-icon--height) + var(---card-icon-text--height) + var(---new-username--height))) / 2);
+    line-height: var(---error-message___i--height);
+    overflow-y: scroll;
+    font-size: calc(var(---new-username___i--font-size) / 1.2);
+    font-weight: 600;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+._design {
+    position: absolute;
+    display: flex;
+    transform: scale(0);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    
+}
+
+._design--active {
+    transform: scale(1);    
+    
+}
+@keyframes design--active {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+        
+    } 
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        
+    }
+}
+@keyframes design--deactive {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}  
+.submit-btn {
+    position: relative;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    height: calc((var(---card--height) - (var(---username-icon--height) + var(---card-icon-text--height) + var(---new-username--height)) + (((var(---username-icon--height) + var(---card-icon-text--height) + var(---new-username--height))) / 5)) / 10);
+    width: 30%;
+    background-color: #00426d; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc((var(---card--height) + var(---card--width)) / 100);
+    margin-top: calc(((var(---username-icon--height) + var(---card-icon-text--height) + var(---new-username--height))) / 5) !important;
+    overflow: hidden;
+    outline: none;
+    border: none;
+    transition: background-color 250ms , transform 250ms;
+}
+.submit-btn h1 {
+    font-size: calc((var(---submit-btn--height) + var(---submit-btn--width)) / 18);
+color: white;
+z-index: +1;
+}
+
+.submit-btn::after {
+    content: "";
+    height: calc(var(---submit-btn--width) / 1.2);
+    width: calc(var(---submit-btn--width) / 1.2);
+    background-color: #00426d; 
+    position: absolute;
+    border-radius: 50%;
+    transition: background-color 250ms , transform 250ms;
+}
+button {
+    cursor: pointer;
+}
+.submit-btn:hover {
+    background-color: rgb(1, 77, 128);
+    transform: scale(1.050);
+}
+.submit-btn:hover::after {
+    background-color: #0261a0;
+}
+.submit-btn:active {
+    transform: scale(0.9);
+    filter: brightness(80%);
+}
+.unify-logo {
+    position: absolute;
+    left: calc(var(---card--width) / 100);
+    top: calc(var(---card--width) / 100);
+    height: calc(var(---page--height) - var(---card--height));
+    width: calc(var(---card--width) - (var(---card--width) / 100));
+    
+    z-index: +2 ;
+    display: flex;
+    align-items: center;
+    
+}
+.unify-logo img {
+    max-width: 100%;
+    max-height: 100%;
+}
+.confirm-email i {
+    font-size: calc((var(---card--height) + var(---card--width)) / 40);
+}
+.confirm-email {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.confirm-email div span {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    width: calc((var(---card--height) + var(---card--width)) / 20);
+    height: calc((var(---card--height) + var(---card--width)) / 20);
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: +1;
+    color: #3a3a3a;
+}
+.confirm-email div {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0261a0;
+    width: calc((var(---card--height) + var(---card--width)) / 15);
+    height: calc((var(---card--height) + var(---card--width)) / 15);
+    border-radius: 50%;
+    
+}
+
+.confirm-email div::after {
+    content: "";
+    position: absolute;
+    height: calc(var(---confirm-email____div--height) * 1.1);
+    width: calc((var(---card--height) + var(---card--width)) / 80);
+    background-color: rgb(255, 255, 255);
+    transform: rotate(45deg);
+}
+.confirm-email h1 {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: calc(var(---confirm-email____i--font-size) / 1.5);
+    text-align: center;
+    color: #3a3a3a;
+}
+.confirm-email h1 span {
+    color: #6e6e6e;
+width: 100%;
+    max-height: 2lh;
+    overflow-y: scroll;
+    min-height: 1lh;
+    display: inline-block;
+}
+.confirm-code {
+    height: fit-content;
+    width: fit-content;
+    margin-top: calc((var(---card--height) + var(---card--width)) / 200) !important;
+}
+.confirm-code div {
+    position: relative;
+    /* border: calc((var(---card--height) + var(---card--width)) / 200) solid #0261a0; */
+    border-radius: calc((var(---card--height) + var(---card--width)) / 200);
+    background-color: #0261a0;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    height: fit-content;
+    justify-content: center;
+}
+.confirm-code div input {
+    height: calc((var(---card--height) + var(---card--width)) / 30);
+    outline: none;
+    border: calc((var(---card--height) + var(---card--width)) / 500) solid rgb(179, 179, 179);  
+    border-radius: calc((var(---card--height) + var(---card--width)) / 200);
+    font-size: calc((var(---card--height) + var(---card--width)) / 40);
+    text-indent: 1ch;
+    width: calc(((var(---card--height) + var(---card--width)) / 40) * 1.5);
+    color: #5a5a5a;
+    margin: calc((var(---card--height) + var(---card--width)) / 200) !important;
+    background-color: white;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* .confirm-code div input {
+height: 100%;
+width: 100%;
+position: absolute;
+top: 0;
+opacity: 0;
+} */
+
+.confirm-code-submit-btn {
+ width: 20%;   
+}
+.confirm-code-submit-btn::after {
+    
+    width: calc(var(---confirm-code-submit-btn--width) / 1.2);
+    height: calc(var(---confirm-code-submit-btn--width) / 1.2);
+}
+.confirm-code-resend {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: calc(var(---confirm-code-submit-btn____h1--font-size) / 2);
+margin-top: calc((var(---card--height) + var(---card--width)) / 50) !important;
+align-items: center;
+
+}
+.confirm-code-resend h1 {
+    color: #3f3f3f;
+}
+.confirm-code-resend button {
+    border: none;
+    outline: none;
+    background-color: #373a3b;
+    color: white;
+    padding: calc((var(---card--height) + var(---card--width)) / 200) !important;
+    margin-left: calc((var(---card--height) + var(---card--width)) / 200) !important;
+    border-radius: calc((var(---card--height) + var(---card--width)) / 250);
+    font-size: calc(var(---confirm-code-submit-btn____h1--font-size) / 1.2);
+}
+.confirm-code-resend button:hover {
+background-color: #103249;
+transform: scale(1.010);
+}
+.confirm-code-resend button:active {
+background-color: #06426b;
+transform: scale(0.950);
+}
+
+/* phone version */
+.phone-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: fit-content;
+    width: 100dvw;
+}
+
+.phone-body img {
+    width: 100%;
+    
+    max-height: calc(var(---page--height) / 2);
+}
+.phone-form {
+    position: relative;
+    height: calc((var(---page--height)) - var(---phone-body--height));
+    width: 100%;
+    /* background-color: red; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    justify-content: center;
+    z-index: +1;
+    
+}
+
+.phone-logo {
+    position: absolute;
+    top: 0;
+    left: 0;
+height:  calc(var(---page--height) / 9);
+width: 100%;
+/* background-color: purple; */
+}
+.phone-username-icon {
+    --wh: calc((var(---phone-form--height) + var(---phone-form--width)) / 14); 
+    height: var(--wh);
+    width: var(--wh);
+    background-color: #0261a0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.phone-username-icon i {
+    font-size: calc(var(--wh) / 2.5);
+    color: white;
+}
+.phone-username-text {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: calc((var(---phone-form--height) + var(---phone-form--width)) / 35);
+    font-weight: 600;
+    color: #363636;
+    margin-bottom: calc(var(---phone-username-icon--height) * 0.4) !important;
+    margin-top: calc(var(---phone-username-icon--height) * 0.1) !important;
+}
+.phone-username-input {
+    background-color: #06426b;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: calc((var(---phone-form--height) + var(---phone-form--width)) / 90) !important;
+    border-radius: calc((var(---phone-logo--height) + var(---phone-logo--width)) / 80);
+
+}
+.phone-username-input input {
+    width: calc(var(---phone-form--width) / 1.2);
+    height: calc((var(---phone-form--height) - (var(---phone-username-icon--height) + var(---phone-username-text--height) + var(---phone-username-input____div--height) + var(---phone-username-input--padding))) / 10);
+    overflow: hidden; 
+    font-size: calc((var(---phone-form--height) + var(---phone-form--width)) / 35);
+    text-indent: 1ch;
+}
+.phone-username-input div {
+    padding-bottom: calc((var(---phone-logo--height) + var(---phone-logo--width)) / 60) !important;
+    font-size: calc((var(---phone-logo--height) + var(---phone-logo--width)) / 28);
+    width: 95%;
+    align-self: center;
+    color: white;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.phone-username-input {
+    margin-top: calc((var(---phone-form--height) - (var(---phone-username-icon--height) + var(---phone-username-text--height))) / 25) !important;
+}
+
+.phone-username-submit-btn {
+    background-color: #055386;
+    
+    height: calc((var(---phone-form--height) - (var(---phone-username-icon--height) + var(---phone-username-text--height) + (var(---phone-username-input--height) + (var(---phone-username-input--padding) * 2)))) / 5);
+    width: calc(var(---page--width) / 2);
+    outline: none;
+    border: none;
+border-radius: calc((var(---phone-logo--height) + var(---phone-logo--width)) / 50); 
+display: flex;
+align-items: center;
+justify-content: center;
+margin-top: calc((var(---phone-form--height) - (var(---phone-username-icon--height) + var(---phone-username-text--height) + (var(---phone-username-input--height) + (var(---phone-username-input--padding) * 2)))) / 6) !important;
+transition: transform 100ms;
+}
+.phone-username-submit-btn span {
+    font-size: calc(var(---phone-username-text--font-size) / 1.5);
+    align-items: center;
+    justify-content: center;
+display: flex;    
+height: 80%;
+width: calc(var(---phone-username-submit-btn--width) - (var(---phone-username-submit-btn--height) * 0.20));
+border-radius: calc((var(---phone-logo--height) + var(---phone-logo--width)) / 50); 
+color: #ffffff;
+background-color: #0261a0;
+font-weight: 600;
+}
+
+.phone-username-submit-btn:hover {
+    background-color: #0c73b8;
+}
+.phone-username-submit-btn:hover span {
+    background-color: #328ac5;
+}
+.phone-username-submit-btn:active {
+    transform: scale(1.1) translateY(-5%);
+}
+.phone-error {
+    display: none;
+    align-items: flex-start;
+    width: calc(var(---phone-username-input--width) + (var(---phone-username-input--padding) * 2));
+     font-size: calc(var(---phone-username-text--font-size) / 1.5);
+     justify-content: space-between;
+     color: rgb(175, 13, 13);
+     padding-top: calc(var(---phone-username-text--font-size) / 5) !important; 
+}
+.phone-error p {
+    max-height: calc((var(---phone-form--height) - (var(---phone-username-icon--height) + var(---phone-username-text--height) + var(---phone-username-input____div--height) + var(---phone-username-input--padding))) / 4);
+    width: calc(var(---phone-error--width) - (var(---phone-error____i--width) * 1.1));
+
+    overflow-y: scroll;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.phone-confirm-icon div {
+    height: calc((var(---phone-form--height) + var(---phone-form--width)) / 15);
+    width: calc((var(---phone-form--height) + var(---phone-form--width)) / 15);
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.phone-confirm-icon i {
+    font-size: calc((var(---phone-form--height) + var(---phone-form--width)) / 30);
+    z-index: +1;
+    color: #383838;
+}
+.phone-confirm-icon {
+    position: relative;
+     height: calc((var(---phone-form--height) + var(---phone-form--width)) / 10);
+    width: calc((var(---phone-form--height) + var(---phone-form--width)) / 10);
+    background-color: #0261a0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    
+    
+}
+.phone-confirm-icon::after {
+    position: absolute;
+    transform: rotate(45deg);
+    content: "";
+    height: calc((var(---phone-form--height) + var(---phone-form--width)) / 9);
+    width: calc((var(---phone-form--height) + var(---phone-form--width)) / 30);
+    background-color: rgb(255, 255, 255);
+    animation: icon-rotater 8s infinite linear;
+}
+
+@keyframes icon-rotater {
+    0% {
+        transform: rotate(0);
+    }
+    100% {
+        
+        transform: rotate(360deg);
+    }
+}
+.phone-email-sent-text {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: calc(var(---phone-username-text--font-size) / 1.2);
+    text-align: center;
+    color: #161616;
+    margin-top: calc(var(---phone-confirm-icon--height) / 4) !important;
+    margin-bottom: calc(var(---phone-confirm-icon--height) / 4) !important;
+}
+.phone-email-sent-text span {
+    color: #5f5f5f;
+}
+.phone-confirm-code {
+    background-color: #0261a0;
+    border-radius: calc((var(---phone-form--height) + var(---phone-form--width)) / 60);
+    /* padding: calc((var(---phone-form--height) + var(---phone-form--width)) / 100) !important; */
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    max-width: 90%;
+    justify-content: center;
+    
+}
+.phone-confirm-code input {
+    height: calc(var(---phone-form--height) / 10);
+    width: calc(var(---phone-form--height) / 12);
+
+margin: calc((var(---phone-form--height) + var(---phone-form--width)) / 80) !important ;
+text-align: center;
+border-radius: calc((var(---phone-form--height) + var(---phone-form--width)) / 150);
+border: none;
+outline: none;
+}
+.phone-confirm-code input:nth-child(1) {
+    
+}
+
+.phone-verify-btn {
+    height: calc(var(---phone-form--height) / 10);
+    width: 40%;
+    background-color: #044875;
+    outline: none;
+    border: none;
+    border-radius: calc((var(---phone-form--height) + var(---phone-form--width)) / 150);
+    color: white;
+    margin: calc((var(---phone-form--height) + var(---phone-form--width)) / 60) !important ;
+    font-size: calc(var(---phone-username-text--font-size) / 1.4);
+    font-weight: 600;
+}
+.phone-resend-email {
+    position: absolute;
+    bottom: 0   ;
+    display: flex;
+    align-items: center;
+}
+.phone-resend-email h1 {
+font-size: calc(var(---phone-username-text--font-size) / 2);
+font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+.phone-resend-email button {
+    background-color: #161616;
+    font-size: calc(var(---phone-username-text--font-size) / 2);
+    border: none;
+    outline: none;
+    padding: calc((var(---phone-form--height) + var(---phone-form--width)) / 100) !important ;
+    color: white;
+    border-radius: calc((var(---phone-form--height) + var(---phone-form--width)) / 150);
+    margin-left: calc((var(---phone-form--height) + var(---phone-form--width)) / 100) !important;
+}
+
+</style>
+</head>
+<body class="page" id="page">
+
+    <section class="@page-layout deskstop-layout" data-layout="desktop">
+
+    
+    <section class="unify-logo">
+        <img src="https://i.postimg.cc/FsqJBF5T/upscalemedia-transformed_(3).png" alt="" srcset="">
+    </section>
+    <section class="right">
+        <img src="https://i.postimg.cc/4d9nhf6q/hsakhskas.jpg" alt="" srcset="">
+    </section>
+    <section class="card">
+        <section class="_design _design--active" id="new-name-design">
+
+        
+        <section class="username-icon">
+            <i class="fa-solid fa-user-pen"></i>
+        </section>
+        <h1 class="card-icon-text">Change username</h1>
+        <section class="new-username">
+            <i class="fa-solid fa-hashtag"></i>
+            <input type="text" id="new-username" data-connect="input-new-username">
+        </section>
+        <section class="error-message _error-message">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p class="_error-message__text">
+                
+            </p>
+        </section>
+        
+        <!-- <button onclick="changeUsername()" class="submit-btn"> -->
+        <button onclick="activateDesign(designs.confirmation)" class="submit-btn">
+<h1 >Change username</h1>
+        </button>
+
+    
+
+        </section>
+        <section class="_design" id="confirm-design">
+          <section class="confirm-email">
+            <div>
+                <span><i class="fa-solid fa-envelope-circle-check"></i></span>
+                
+            </div>
+            <h1>Write the code sent to the email <br> <span id="email-address"></span></h1>
+          </section> 
+          <section class="confirm-code _confirmation-code" data-user-code="NNNNNN">
+            <div>
+<input data-connect="input-code-1"  class="_code-integer" data-integer="1" type="text"></input>
+<input data-connect="input-code-2" class="_code-integer" data-integer="2" type="text"></input>
+<input data-connect="input-code-3" class="_code-integer" data-integer="3" type="text"></input>
+<input data-connect="input-code-4" class="_code-integer" data-integer="4" type="text"></input>
+<input data-connect="input-code-5" class="_code-integer" data-integer="5" type="text"></input>
+<input data-connect="input-code-6" class="_code-integer" data-integer="6" type="text"></input>
+
+            </div>
+          </section> 
+
+            <button onclick="changeUsername()" class="submit-btn confirm-code-submit-btn">
+<h1 >Verify</h1>
+        </button>
+
+<section class="confirm-code-resend">
+    <h1>Didn't recived an email? Send email again</h1>
+    <button onclick="resendEmail()">Resend</button>
+</section>
+
+        </section>
+    </section>
+</section>
+<section class="@page-layout phone-layout" data-layout="phone">
+
+<section class="phone-logo">
+    
+</section>
+
+    <section class="phone-form">
+        <section class="_design _design--active" id="new-name-design">
+
+        
+        <section class="phone-username-icon">
+            <i class="fa-solid fa-user-pen"></i>
+        </section>
+        <section class="phone-username-text">
+            <span>Change username</span>
+        </section>
+        <section class="phone-username-input">
+            <div><i class="fa-solid fa-hashtag"></i> <span>Username</span></div>
+            <input type="text" data-host="input-new-username">
+        </section>
+        <section class="phone-error _error-message">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p class="_error-message__text">
+               
+            </p>
+        </section>
+        <!-- <button class="phone-username-submit-btn" onclick="changeUsername()"> -->
+        <button class="phone-username-submit-btn" onclick="changeUsername()">
+<span>
+    Change username
+</span>
+        </button>
+        </section>
+        <section class="_design" id="confirm-design">
+<section class="phone-confirm-icon">
+    <div>
+
+        <i class="fa-solid fa-envelope-circle-check"></i>
+    </div>
+</section>
+<h1 class="phone-email-sent-text">
+    Write the code sent to the email <br>
+    <span id="email-address">email</span>
+</h1>
+
+<section class="phone-confirm-code _confirmation-code" data-user-code="NNNNNN">
+     <input 
+ type="text" data-integer="1" data-host="input-code-1">
+    <input 
+ type="text" data-integer="2" data-host="input-code-2">
+       <input 
+ type="text" data-integer="3" data-host="input-code-3">
+       <input 
+ type="text" data-integer="4" data-host="input-code-4">
+       <input 
+ type="text" data-integer="5" data-host="input-code-5">
+    
+    <input 
+ type="text" data-integer="6" data-host="input-code-6">
+    
+    
+</section>
+
+<button class="phone-verify-btn">
+<span>Verify</span>
+</button>
+<section class="phone-resend-email">
+    <h1>Didin't recived an email?</h1>
+    <button onclick="resendEmail()">resend</button>
+</section>
+
+
+        </section>
+    </section>
+
+<section class="phone-body">
+<img src="https://i.postimg.cc/15kgLKpy/2121621827192.png" alt="">
+</section>
+</section>
+
+
+    <!-- <script src="./JavaScript/CssDs.js" data-css="[https://testcsscdn.pages.dev/style.css][https://testcdn2.pages.dev/style.css]"></script> -->
+    <script src="https://vancof-nan.github.io/responsivedsl/engine.js" data-sepration="true"></script>
+    <script src="./JavaScript/UnifyChangeUsername.js"></script>
+</body>
+</html>
+    </script>
+</body>
+</html>
+
+
+
+
+</body>
+</html>
+
+
+
+<!-- Well, this page is made using the responsive dsl that is
+ why it is very responsive, see its responsiveness by resizing the window
+ in dev tool, it is very responsive and there was nothing to be 
+ written specifcly to make it responsive at 
+ low screen width and height, this is the power of this
+ custom responsive dsl.
+ 
+ The media query here is just to switch from layout 1 to layout 2
+ depending on the width of the screen, media query doesn't handle
+ any responsivness of the element inside each layout
+ it is purely handled by javascript.
+ 
+ When you stop resizing or completely loads the page
+ it is as fast as native css-->

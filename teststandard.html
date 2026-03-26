@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non DSL</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+:root {
+    --nav-width: 100%;
+}
+.nav {
+    height: 10dvh;
+    width: var(--nav-width);
+    background-color: red;
+}
+.container {
+    width: 50%;
+    height: 200px;
+    background-color: green;
+}
+.element {
+    width: var(--nav-width);
+    height: 100px;
+    background-color: orange;
+    overflow: visible;
+}
+    </style>
+</head>
+<body class="page" id="page">
+<div class="nav"></div>
+<div class="container">
+<div class="element">
+
+</div>
+</div>
+
+<script src="./engine.js"></script>
+</body>
+</html>
+
+<!-- This is the standard way to write css but however this
+ behaves not expectdly at certain conditions this document
+ shows exactly one of the situation like that.
+ 
+ When you depend on the variable to give certain's element value
+ it doesn't do that instead it takes whatever was written as the variable
+ value it puts it where you use that variable
+ that is why the .element doesn't get .nav's width
+ it gets width of the .container because that "100%"is now acting
+ as the .container's width-->
